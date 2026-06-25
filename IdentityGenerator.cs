@@ -4,22 +4,22 @@ using System.Text;
 
 public class IdentityGenerator
 {
-	// string MyString = IdentityGenerator.GenerateSecureId(8);
-	
-	// Console.WriteLine($"Nueva clave: {MyString}");
-	
-	// MyString = IdentityGenerator.GenerateSecureId("AXXXXXXX");
-	
-	// Console.WriteLine($"Nueva clave: {MyString}");
-	
-	// MyString = IdentityGenerator.GenerateSecureId("NNNNNNNN");
-	
-	// Console.WriteLine($"Nueva clave: {MyString}");
-	
-	// MyString = IdentityGenerator.GenerateSecureId("ANANANAN-XXXXX-NNNN-AAAAA");
-	
-	// Console.WriteLine($"Nueva clave: {MyString}");
+	//string MyString = IdentityGenerator.GenerateSecureId(8);
 
+	//Console.WriteLine($"New Identity: {MyString}");
+
+	//MyString = IdentityGenerator.GenerateSecureId("AXXXXXXX");
+
+	//Console.WriteLine($"New Identity: {MyString}");
+
+	//MyString = IdentityGenerator.GenerateSecureId("NNNNNNNNNNNN");
+
+	//Console.WriteLine($"New Identity: {MyString}");
+
+	//MyString = IdentityGenerator.GenerateSecureId("AXXXXXXX-XXXXX-NNNN-AAAAA");
+
+	//Console.WriteLine($"New Identity: {MyString}");
+	
 	private const string CharacterPool = "CDEFHJKLMNPQRTUVWXY123456789012345678901234567890CDEFHJKLMNPQRTUVWXY";
 
 	public static string GenerateSecureId(int length = 12)
@@ -32,16 +32,18 @@ public class IdentityGenerator
 			int randomIndex = RandomNumberGenerator.GetInt32(CharacterPool.Length);
 			result.Append(CharacterPool[randomIndex]);
 		}
-		
+
 		return result.ToString();
 	}
 	
 	public static string GenerateSecureId(string format)
 	{
-		int length = 12;
+		int length;
 		
-		if (format.Length > 0)
-			length = format.Length;
+		if (format.Length == 0)
+			format = "XXXXXXXXXXXX";
+		
+		length = format.Length;
 			
 		StringBuilder result = new StringBuilder(length);
 		string pivot;
@@ -69,7 +71,7 @@ public class IdentityGenerator
 				i++;
 			}
 		}
-		
+
 		return result.ToString();
 	}
 }
